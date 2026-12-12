@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gourav Devnath Shovo — 3D Artist &amp; Multimedia Student</title>
+  <meta
+    name="description"
+    content="Portfolio of Gourav Devnath Shovo — 3D artist and Multimedia and Creative Technology student."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#icon-ring">Skip to portfolio navigation</a>
+
+  <!-- Full-screen enchanted night forest background -->
+  <div class="forest-backdrop" aria-hidden="true">
+    <div class="forest-bg-image"></div>
+    <div class="forest-mist"></div>
+    <div class="forest-vignette"></div>
+    <canvas id="firefly-canvas" class="firefly-canvas"></canvas>
+  </div>
+
+  <!-- Top-left artist identity -->
+  <header class="brand-corner">
+    <h1 class="brand-name">Gourav Devnath Shovo</h1>
+    <p class="brand-role">3D artist and Multimedia student</p>
+  </header>
+
+  <!-- Interactive 3D stage + floating circular ring -->
+  <main class="stage-wrapper" id="stage-wrapper">
+    <div
+      id="three-container"
+      class="three-container"
+      aria-label="Interactive 3D character showcase. Drag to rotate."
+      role="region"
+    ></div>
+
+    <!-- Loading indicator for 3D model -->
+    <div id="loader-overlay" class="status-overlay" role="status" aria-live="polite">
+      <div class="status-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="status-title">Loading 3D Scene</p>
+        <p class="status-sub" id="loader-progress">Preparing character…</p>
+      </div>
+    </div>
+
+    <!-- Error message if 3D model fails to load -->
+    <div id="error-overlay" class="status-overlay hidden" role="alert">
+      <div class="status-card error-card">
+        <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="8" x2="12" y2="12.5"></line>
+          <circle cx="12" cy="16" r="0.8" fill="currentColor"></circle>
+        </svg>
+        <p class="status-title">Unable to load 3D character</p>
+        <p class="status-sub" id="error-message">
+          Could not load assets/kaeya.glb. Please check your connection or run this site from a local web server.
+        </p>
+        <button type="button" id="retry-model-btn" class="retry-btn">Try Again</button>
+      </div>
+    </div>
+
+    <!-- 5 main floating glass orbs in two curved arcs beside the character -->
+    <nav id="icon-ring" class="icon-ring" aria-label="Portfolio sections">
+      <!-- Left Arc: About (cyan) — Wizard Hat -->
+      <button
+        type="button"
+        class="orb-item"
+        data-orb="about"
+        data-arc="left"
+        data-slot="0"
+        data-section="about"
+        aria-controls="detail-panel"
+        aria-expanded="false"
+        aria-label="About Gourav Devnath Shovo"
+      >
+        <span class="orb-tooltip" role="tooltip">Profile, focus &amp; current work</span>
+        <span class="orb-sphere" aria-hidden="true">
+          <span class="orb-gold-ring"></span>
+          <span class="orb-inner-light"></span>
+          <span class="orb-spark s1"></span>
+          <span class="orb-spark s2"></span>
+          <span class="orb-spark s3"></span>
+          <svg class="orb-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18.5c3.5-1.4 14.5-1.4 18 0"></path>
+            <path d="M6.5 17.5L11.2 4.8c.4-1.1 1.7-1.1 2.2-.1l1.4 2.8 2.7 10"></path>
+            <path d="M8.2 13.8c2.4-.7 5.2-.7 7.6 0"></path>
+            <path d="M12 9.4l.45 1.05 1.05.45-1.05.45-.45 1.05-.45-1.05-1.05-.45 1.05-.45z"></path>
+          </svg>
+        </span>
+        <span class="orb-label">About</span>
+      </button>
+
+      <!-- Left Arc: Skills (amber) — Magic Wand -->
+      <button
+        type="button"
+        class="orb-item"
+        data-orb="skills"
+        data-arc="left"
+        data-slot="1"
+        data-section="skills"
+        aria-controls="detail-panel"
+        aria-expanded="false"
+        aria-label="Skills"
+      >
+        <span class="orb-tooltip" role="tooltip">3D, animation &amp; design tools</span>
+        <span class="orb-sphere" aria-hidden="true">
+          <span class="orb-gold-ring"></span>
+          <span class="orb-inner-light"></span>
+          <span class="orb-spark s1"></span>
+          <span class="orb-spark s2"></span>
+          <span class="orb-spark s3"></span>
+          <svg class="orb-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20L15.5 8.5"></path>
+            <path d="M13.3 10.7l2.2 2.2"></path>
+            <path d="M16.5 3.5l.6 1.9 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6z"></path>
+            <path d="M9.5 4.2l.35 1.05 1.05.35-1.05.35-.35 1.05-.35-1.05-1.05-.35 1.05-.35z"></path>
+            <path d="M19.8 11.2l.3 1 1 .3-1 .3-.3 1-.3-1-1-.3 1-.3z"></path>
+          </svg>
+        </span>
+        <span class="orb-label">Skills</span>
+      </button>
+
+      <!-- Left Arc: Education (green) — Open Book -->
+      <button
+        type="button"
+        class="orb-item"
+        data-orb="education"
+        data-arc="left"
+        data-slot="2"
+        data-section="experience"
+        aria-controls="detail-panel"
+        aria-expanded="false"
+        aria-label="Education and Experience"
+      >
+        <span class="orb-tooltip" role="tooltip">University &amp; freelance work</span>
+        <span class="orb-sphere" aria-hidden="true">
+          <span class="orb-gold-ring"></span>
+          <span class="orb-inner-light"></span>
+          <span class="orb-spark s1"></span>
+          <span class="orb-spark s2"></span>
+          <span class="orb-spark s3"></span>
+          <svg class="orb-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6.5c-2.2-1.7-5.5-2-8.5-1.2v12.5c3-.8 6.3-.5 8.5 1.2"></path>
+            <path d="M12 6.5c2.2-1.7 5.5-2 8.5-1.2v12.5c-3-.8-6.3-.5-8.5 1.2"></path>
+            <line x1="12" y1="6.5" x2="12" y2="19"></line>
+          </svg>
+        </span>
+        <span class="orb-label">Education</span>
+      </button>
+
+      <!-- Right Arc: Projects (violet) — 3D Cube -->
+      <button
+        type="button"
+        class="orb-item"
+        data-orb="projects"
+        data-arc="right"
+        data-slot="0"
+        data-section="projects"
+        aria-controls="detail-panel"
+        aria-expanded="false"
+        aria-label="Projects"
+      >
+        <span class="orb-tooltip" role="tooltip">3D renders &amp; academic works</span>
+        <span class="orb-sphere" aria-hidden="true">
+          <span class="orb-gold-ring"></span>
+          <span class="orb-inner-light"></span>
+          <span class="orb-spark s1"></span>
+          <span class="orb-spark s2"></span>
+          <span class="orb-spark s3"></span>
+          <svg class="orb-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+            <path d="M12 12l8-4.5"></path>
+            <path d="M12 12v9"></path>
+            <path d="M12 12L4 7.5"></path>
+          </svg>
+        </span>
+        <span class="orb-label">Projects</span>
+      </button>
+
+      <!-- Right Arc: Contact (rose) — Envelope -->
+      <button
+        type="button"
+        class="orb-item"
+        data-orb="contact"
+        data-arc="right"
+        data-slot="1"
+        data-section="contact"
+        aria-controls="detail-panel"
+        aria-expanded="false"
+        aria-label="Contact"
+      >
+        <span class="orb-tooltip" role="tooltip">Email, GitHub &amp; Instagram</span>
+        <span class="orb-sphere" aria-hidden="true">
+          <span class="orb-gold-ring"></span>
+          <span class="orb-inner-light"></span>
+          <span class="orb-spark s1"></span>
+          <span class="orb-spark s2"></span>
+          <span class="orb-spark s3"></span>
+          <svg class="orb-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5.5" width="18" height="13" rx="2.2"></rect>
+            <path d="M3.5 7l8.5 6.2L20.5 7"></path>
+          </svg>
+        </span>
+        <span class="orb-label">Contact</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- Separate compact utility dock at bottom-left above the hint text -->
+  <nav class="utility-dock" aria-label="Home and social links">
+    <button
+      type="button"
+      class="dock-btn"
+      data-action="home"
+      aria-label="Home — Close open panel"
+    >
+      <span class="dock-tooltip" role="tooltip">Home — Close panel</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path>
+      </svg>
+    </button>
+
+    <a
+      href="https://github.com/dnshovo"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="dock-btn"
+      aria-label="GitHub profile (opens in a new tab)"
+    >
+      <span class="dock-tooltip" role="tooltip">GitHub (new tab)</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-6 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+      </svg>
+    </a>
+
+    <a
+      href="https://www.instagram.com/_shuvoo_devnath"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="dock-btn"
+      aria-label="Instagram profile (opens in a new tab)"
+    >
+      <span class="dock-tooltip" role="tooltip">Instagram (new tab)</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+        <circle cx="12" cy="12" r="4"></circle>
+        <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </a>
+  </nav>
+
+  <!-- Glassmorphic sliding detail panel -->
+  <aside
+    id="detail-panel"
+    class="detail-panel"
+    aria-hidden="true"
+    aria-labelledby="panel-title"
+  >
+    <div class="panel-header">
+      <div>
+        <span class="panel-eyebrow" id="panel-eyebrow">Portfolio</span>
+        <h2 class="panel-title" id="panel-title">About</h2>
+      </div>
+      <button
+        type="button"
+        id="panel-close-btn"
+        class="panel-close-btn"
+        aria-label="Close panel"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="panel-body" id="panel-body">
+      <!-- Section: About -->
+      <section class="panel-section" data-panel="about" hidden>
+        <p class="about-bio">
+          I'm Gourav Devnath Shovo. I'm studying Multimedia and Creative Technology, and I work as a 3D artist. I love bringing ideas to life through visuals. Every day I'm trying to get better at my craft and build my place in this field.
+        </p>
+
+        <div class="info-block">
+          <h3 class="block-heading">What I do</h3>
+          <ul class="pill-list">
+            <li>3D modelling</li>
+            <li>3D animation</li>
+            <li>2D animation</li>
+            <li>Motion graphics</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3 class="block-heading">Currently</h3>
+          <ul class="bullet-list">
+            <li>Diving deeper into detailed 3D modelling</li>
+            <li>Working on new 3D and animation projects</li>
+            <li>Open to freelance work</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section: Skills -->
+      <section class="panel-section" data-panel="skills" hidden>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3 class="skill-category">3D Modelling &amp; Sculpting</h3>
+            <div class="pill-list">
+              <span>3ds Max</span>
+              <span>Maya</span>
+              <span>ZBrush</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">Texturing &amp; Rendering</h3>
+            <div class="pill-list">
+              <span>Substance Painter</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">3D Animation</h3>
+            <div class="pill-list">
+              <span>3ds Max</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">2D Animation &amp; Motion Graphics</h3>
+            <div class="pill-list">
+              <span>Moho</span>
+              <span>After Effects</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">Design &amp; Editing</h3>
+            <div class="pill-list">
+              <span>Photoshop</span>
+              <span>Illustrator</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">Web</h3>
+            <div class="pill-list">
+              <span>WordPress</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Projects -->
+      <section class="panel-section" data-panel="projects" hidden>
+        <p class="section-hint">Click any project render to view it larger.</p>
+
+        <div class="projects-list">
+          <article class="project-card">
+            <button
+              type="button"
+              class="project-trigger"
+              data-lightbox-src="assets/chess.webp"
+              data-lightbox-title="3D Chess Set Visualization"
+              data-lightbox-meta="3D Modeling • 3ds Max"
+              data-lightbox-alt="3D render of a wooden chess set on an ornate patterned board against a dark background"
+            >
+              <div class="project-thumb-wrap">
+                <img
+                  src="assets/chess.webp"
+                  alt="3D render of a wooden chess set on an ornate patterned board against a dark background"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="zoom-badge" aria-hidden="true">Enlarge</span>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-title">3D Chess Set Visualization</h3>
+                <div class="project-tags">
+                  <span class="tag">3D Modeling</span>
+                  <span class="tag tag-tool">3ds Max</span>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="project-card">
+            <button
+              type="button"
+              class="project-trigger"
+              data-lightbox-src="assets/boishak_web.webp"
+              data-lightbox-title="Pohela Boishakh Stage"
+              data-lightbox-meta="3D Modeling • 3ds Max"
+              data-lightbox-alt="3D render of a festive Pohela Boishakh stage design with traditional Bengali folk motifs, mandalas, and lighting truss"
+            >
+              <div class="project-thumb-wrap">
+                <img
+                  src="assets/boishak_web.webp"
+                  alt="3D render of a festive Pohela Boishakh stage design with traditional Bengali folk motifs, mandalas, and lighting truss"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="zoom-badge" aria-hidden="true">Enlarge</span>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-title">Pohela Boishakh Stage</h3>
+                <div class="project-tags">
+                  <span class="tag">3D Modeling</span>
+                  <span class="tag tag-tool">3ds Max</span>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="project-card">
+            <button
+              type="button"
+              class="project-trigger"
+              data-lightbox-src="assets/kedarnath_temple.webp"
+              data-lightbox-title="Kedarnath Temple"
+              data-lightbox-meta="Academic project • Autodesk Maya"
+              data-lightbox-alt="3D architectural render of Kedarnath Temple with detailed stone masonry set before misty mountains"
+            >
+              <div class="project-thumb-wrap">
+                <img
+                  src="assets/kedarnath_temple.webp"
+                  alt="3D architectural render of Kedarnath Temple with detailed stone masonry set before misty mountains"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="zoom-badge" aria-hidden="true">Enlarge</span>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-title">Kedarnath Temple</h3>
+                <div class="project-tags">
+                  <span class="tag">Academic project</span>
+                  <span class="tag tag-tool">Autodesk Maya</span>
+                </div>
+              </div>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section: Education & Experience -->
+      <section class="panel-section" data-panel="experience" hidden>
+        <div class="info-block">
+          <h3 class="block-heading">Education</h3>
+          <div class="timeline-card">
+            <span class="timeline-date">2025 to 2028 (expected)</span>
+            <h4 class="timeline-title">Multimedia and Creative Technology</h4>
+            <p class="timeline-org">Daffodil International University</p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <h3 class="block-heading">Experience</h3>
+          <ul class="experience-list">
+            <li class="timeline-card">
+              <h4 class="timeline-title">Freelance work</h4>
+            </li>
+            <li class="timeline-card">
+              <h4 class="timeline-title">Team projects</h4>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section: Contact -->
+      <section class="panel-section" data-panel="contact" hidden>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="contact-info">
+              <span class="contact-label">Email</span>
+              <a class="contact-link" href="mailto:gouravdevnathshovo1@gmail.com">
+                gouravdevnathshovo1@gmail.com
+              </a>
+            </div>
+            <button
+              type="button"
+              class="copy-btn"
+              id="copy-email-btn"
+              data-email="gouravdevnathshovo1@gmail.com"
+              aria-label="Copy email address"
+            >
+              Copy
+            </button>
+          </div>
+
+          <a
+            class="contact-item contact-card-link"
+            href="https://github.com/dnshovo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="contact-info">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-link">github.com/dnshovo</span>
+            </div>
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            class="contact-item contact-card-link"
+            href="https://www.instagram.com/_shuvoo_devnath"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="contact-info">
+              <span class="contact-label">Instagram</span>
+              <span class="contact-link">@_shuvoo_devnath</span>
+            </div>
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Project image lightbox modal -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <figure class="lightbox-content">
+      <button
+        type="button"
+        id="lightbox-close-btn"
+        class="lightbox-close-btn"
+        aria-label="Close enlarged image"
+        data-lightbox-close
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <strong id="lightbox-title"></strong>
+        <span id="lightbox-meta"></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Visible footer credit + subtle interaction hint -->
+  <footer class="site-footer">
+    <p class="interaction-hint">Drag character to rotate • Click icons to explore</p>
+    <p class="model-credit">
+      3D character credit: “Kaeya (Genshin Impact)” model by
+      <a href="https://sketchfab.com/Kenny3D89" target="_blank" rel="noopener noreferrer">Kenny3D89</a>,
+      CC BY 4.0. Character © HoYoverse.
+    </p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
